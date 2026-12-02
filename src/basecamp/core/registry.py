@@ -253,13 +253,12 @@ def build_builtin_role_registry(folder_name: str) -> dict[str, Role]:
         ),
         "julia": Role(
             category="Data & Scientific",
-            description="Julia S&C + Formatter",
+            description="Julia S&C + LanguageServer + JuliaFormatter",
             icon="🔵",
             display_name="Julia",
-            status_detail="Julia S&C + Formatter",
+            status_detail="Julia S&C + LanguageServer + JuliaFormatter",
             pkgs=[
-                '(julia-bin.withPackages [ "ControlSystems" "DifferentialEquations" "GLMakie" "CairoMakie" "LanguageServer" ])',
-                "julia-formatter",
+                '(julia-bin.withPackages [ "ControlSystems" "DifferentialEquations" "GLMakie" "CairoMakie" "LanguageServer" "JuliaFormatter" ])',
             ],
             hooks=[],
             ignores=[],
@@ -390,6 +389,7 @@ def build_builtin_role_registry(folder_name: str) -> dict[str, Role]:
                 "pandoc",
                 "tectonic",
                 "texlab",
+                "tex-fmt",
             ],
             # Typst stack tracks nixpkgs-unstable (fast-moving compiler + LSP).
             unstable_pkgs=[

@@ -13,7 +13,7 @@ Basecamp generates reproducible, multi-platform development environments in mill
 
 ---
 
-## Why "Basecamp"? (The Lore)
+## Why "Basecamp"?
 
 > **basecamp** (`/ˈbeɪs.kæmp/`) — *noun:* The primary staging outpost pitched at the foot of a glacier, stocking provisions, shelters, and technical climbing gear before an expedition pushes into unmapped arctic ice.
 
@@ -135,12 +135,12 @@ Options:
 | **Gleam** | `gleam` | - | Gleam + Erlang runtime + `rebar3` | `gleam format` |
 | **Elixir** | `elixir` | `ex` | Elixir + Mix + `elixir-ls` | `mix format` |
 | **Haskell** | `haskell` | `hs` | GHC + Cabal + `haskell-language-server` | `ormolu`, `hlint` |
-| **Julia** | `julia` | - | Julia Bin (DifferentialEquations, Makie) | `julia-formatter` |
+| **Julia** | `julia` | - | Julia Bin (DifferentialEquations, Makie, LanguageServer) | `JuliaFormatter` |
 | **TypeScript / JS**| `ts` | `js` | Bun, `vtsls`, `typescript` | `prettierd` |
 | **Svelte** | `svelte` | - | Bun, `svelte-language-server`, `vtsls` | `prettierd` |
 | **Vue** | `vue` | - | Bun, `vue-language-server`, `vtsls` | `prettierd` |
 | **Next.js** | `next` | `react` | Bun, `vtsls`, `typescript` | `prettierd` |
-| **Snowpack** | `snowpack` | `snow`, `typst`, `typ`, `tex`, `latex`, `md`, `slides`, `paper`, `report` | `pandoc`, `typst`, `tectonic`, `tinymist`, `texlab` | `typstyle` |
+| **Snowpack** | `snowpack` | `snow`, `typst`, `typ`, `tex`, `latex`, `md`, `slides`, `paper`, `report` | `pandoc`, `typst`, `tectonic`, `tinymist`, `texlab` | `typstyle`, `tex-fmt` |
 | **DevOps & Cloud** | `ops` | `devops`, `docker` | `docker-compose`, `lazydocker`, `kubectl`, `helm`, `k9s`, `dive` | - |
 
 ---

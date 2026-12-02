@@ -69,7 +69,9 @@ def test_generated_flake_has_two_inputs_and_split_lists():
     assert 'nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";' in content
     stable_raw, unstable_raw = extract_package_sets(content)
     assert set(unstable_raw.split()) == {"typst", "tinymist", "typstyle"}
-    assert {"pandoc", "tectonic", "texlab", "python3"} <= set(stable_raw.split())
+    assert {"pandoc", "tectonic", "texlab", "tex-fmt", "python3"} <= set(
+        stable_raw.split()
+    )
     assert "typst" not in stable_raw.split()
 
 

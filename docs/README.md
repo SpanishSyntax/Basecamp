@@ -12,7 +12,7 @@ Basecamp is a command-line tool designed to eliminate manual developer environme
 
 ---
 
-## Why "Basecamp"? (The Lore)
+## Why "Basecamp"?
 
 > **basecamp** (`/ˈbeɪs.kæmp/`) — *noun:* The primary staging outpost pitched at the foot of a glacier, stocking provisions, shelters, and technical climbing gear before an expedition pushes into unmapped arctic ice.
 
@@ -56,9 +56,9 @@ Basecamp bundles complete toolchains, formatters, and language servers for over 
 | **Gleam** | `gleam` | - | Gleam, Erlang runtime, `rebar3` | `gleam format` |
 | **Elixir** | `elixir` | `ex` | Elixir, Mix, `elixir-ls` | `mix format` |
 | **Haskell** | `haskell` | `hs` | GHC, Cabal, `haskell-language-server` | `ormolu`, `hlint` |
-| **Julia** | `julia` | - | Julia Bin (DifferentialEquations, Makie) | `julia-formatter` |
+| **Julia** | `julia` | - | Julia Bin (DifferentialEquations, Makie, LanguageServer) | `JuliaFormatter` |
 | **Scientific Plotting** | `barograph` | `bg`, `baro` | Python 3.14, `uv`, Barograph stack | `ruff` |
-| **Snowpack** | `snowpack` | `typst`, `typ`, `slides`, `paper`, `report` | Typst, Pandoc, Tectonic, `tinymist`, `texlab` | `typstyle` |
+| **Snowpack** | `snowpack` | `typst`, `typ`, `slides`, `paper`, `report` | Typst, Pandoc, Tectonic, `tinymist`, `texlab` | `typstyle`, `tex-fmt` |
 | **DevOps / Containers** | `ops` | `devops`, `docker` | Docker Compose, Lazydocker, Kubectl, Helm, K9s | - |
 
 ---

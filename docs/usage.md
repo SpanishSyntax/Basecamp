@@ -170,7 +170,7 @@ The generated `packages` attribute is split per source:
 
 ```nix
 packages =
-  (with pkgs; [pandoc tectonic texlab])
+  (with pkgs; [pandoc tectonic texlab tex-fmt])
   ++ (with unstable; [typst tinymist typstyle]);
 ```
 
