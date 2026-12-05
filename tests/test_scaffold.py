@@ -22,7 +22,7 @@ def test_prepare_flake_env():
             roles_db=roles,
             template_path=TEMPLATE_PATH,
             libs_list="stdenv.cc.cc.lib zlib",
-            nixpkgs_url="github:NixOS/nixpkgs/nixos-26.05",
+            nixpkgs_url="github:NixOS/nixpkgs/nixos-26.11",
             force=True,
             dry_run=False,
             auto_git=False,
@@ -40,7 +40,7 @@ def test_prepare_flake_env():
         content = flake_file.read_text()
         assert "rust-overlay" in content
         assert "python3" in content
-        assert "github:NixOS/nixpkgs/nixos-26.05" in content
+        assert "github:NixOS/nixpkgs/nixos-26.11" in content
 
         gitignore_content = gitignore_file.read_text()
         assert ".direnv/" in gitignore_content

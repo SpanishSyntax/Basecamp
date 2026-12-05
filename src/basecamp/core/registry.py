@@ -20,7 +20,7 @@ def fmt_status(icon: str, name: str, detail: str = "") -> str:
 #   * `nixpkgs-unstable` -> the rolling unstable branch
 # Packages are sourced from stable unless a role lists them in `unstable_pkgs`
 # (or an entry is written with the `unstable.` prefix, e.g. "unstable.typst").
-STABLE_RELEASE = "26.05"
+STABLE_RELEASE = "26.11"
 STABLE_CHANNEL = f"nixos-{STABLE_RELEASE}"
 UNSTABLE_CHANNEL = "nixpkgs-unstable"
 UNSTABLE_PREFIX = "unstable."

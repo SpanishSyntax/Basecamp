@@ -35,7 +35,7 @@ Options:
   --toon               Token-Oriented Object Notation (TOON) output mode
   -f, --force          Overwrite existing files without confirmation prompts
   -n, --dry-run        Preview generated files in stdout without writing
-  -c, --channel NAME   Stable nixpkgs input (default: nixos-26.05)
+  -c, --channel NAME   Stable nixpkgs input (default: nixos-26.11)
   -u, --unstable-channel NAME
                        Unstable nixpkgs input (default: nixpkgs-unstable)
   --no-direnv          Skip generating .envrc and skip 'direnv allow'
@@ -70,7 +70,7 @@ Options:
   -a, --active         Show only active roles on current flake.
   -f, --force          Overwrite existing files without confirmation prompts.
   -n, --dry-run        Preview generated files in stdout without writing.
-  -c, --channel NAME   Stable nixpkgs input (default: nixos-26.05, e.g. 24.11).
+  -c, --channel NAME   Stable nixpkgs input (default: nixos-26.11, e.g. 24.11).
   -u, --unstable-channel NAME
                        Unstable nixpkgs input (default: nixpkgs-unstable).
   --no-direnv          Skip generating .envrc and skip 'direnv allow'.

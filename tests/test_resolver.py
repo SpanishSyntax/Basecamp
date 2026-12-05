@@ -9,8 +9,8 @@ from basecamp.core.models import Role
 
 
 def test_resolve_nixpkgs_url():
-    assert resolve_nixpkgs_url(None) == "github:NixOS/nixpkgs/nixos-26.05"
-    assert resolve_nixpkgs_url("26.05") == "github:NixOS/nixpkgs/nixos-26.05"
+    assert resolve_nixpkgs_url(None) == "github:NixOS/nixpkgs/nixos-26.11"
+    assert resolve_nixpkgs_url("26.11") == "github:NixOS/nixpkgs/nixos-26.11"
     assert resolve_nixpkgs_url("unstable") == "github:NixOS/nixpkgs/nixpkgs-unstable"
     assert (
         resolve_nixpkgs_url("nixos-unstable") == "github:NixOS/nixpkgs/nixos-unstable"

@@ -40,7 +40,7 @@ def test_detect_active_roles_metadata_comment():
 # [basecamp] roles: python rust snowpack
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   };
 }
 """
@@ -49,7 +49,7 @@ def test_detect_active_roles_metadata_comment():
     assert "python" in detected_keys
     assert "rust" in detected_keys
     assert "snowpack" in detected_keys
-    assert channel == "nixos-26.05"
+    assert channel == "nixos-26.11"
 
 
 def test_diagnose_flake_helper():
@@ -57,7 +57,7 @@ def test_diagnose_flake_helper():
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
         (tmp / "flake.nix").write_text(
-            '# [basecamp] roles: python\n{\n  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";\n}\n'
+            '# [basecamp] roles: python\n{\n  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";\n}\n'
         )
         (tmp / "pyproject.toml").write_text("[project]\nname = 'test'\n")
 
@@ -65,7 +65,7 @@ def test_diagnose_flake_helper():
         assert len(diag.active_roles) == 1
         assert diag.active_roles[0].role_key == "python"
         assert "pyproject.toml" in diag.discovered_artifacts
-        assert diag.channel == "nixos-26.05"
+        assert diag.channel == "nixos-26.11"
 
 
 def test_detect_active_roles_from_shell_hooks():
@@ -74,7 +74,7 @@ def test_detect_active_roles_from_shell_hooks():
     flake_content = r"""
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   };
   outputs = { ... }: {
     devShells.x86_64-linux.default = pkgs.mkShell {
@@ -98,7 +98,7 @@ def test_detect_active_roles_from_option_c_badges():
     # Option C formatted badges without header comment
     flake_content = r"""
 {
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   outputs = { ... }: {
     devShells.x86_64-linux.default = pkgs.mkShell {
       packages = with pkgs; [];

@@ -120,7 +120,7 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
                 },
                 "channel": {
                     "type": "string",
-                    "description": "Stable nixpkgs input, default source for packages (default: nixos-26.05).",
+                    "description": "Stable nixpkgs input, default source for packages (default: nixos-26.11).",
                 },
                 "unstable_channel": {
                     "type": "string",

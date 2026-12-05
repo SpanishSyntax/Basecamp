@@ -40,7 +40,7 @@ def _render(roles: list[str], **kw) -> str:
 
 
 def test_unstable_url_defaults():
-    assert STABLE_CHANNEL == "nixos-26.05"
+    assert STABLE_CHANNEL == "nixos-26.11"
     assert resolve_unstable_url(None) == "github:NixOS/nixpkgs/nixpkgs-unstable"
     assert resolve_unstable_url("nixos-unstable") == (
         "github:NixOS/nixpkgs/nixos-unstable"
@@ -65,7 +65,7 @@ def test_collect_dedup_unstable_wins_and_adhoc():
 
 def test_generated_flake_has_two_inputs_and_split_lists():
     content = _render(["snowpack", "python"])
-    assert 'nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";' in content
+    assert 'nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";' in content
     assert 'nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";' in content
     stable_raw, unstable_raw = extract_package_sets(content)
     assert set(unstable_raw.split()) == {"typst", "tinymist", "typstyle"}
@@ -77,11 +77,11 @@ def test_generated_flake_has_two_inputs_and_split_lists():
 
 def test_custom_unstable_url_and_detection():
     content = _render(["snowpack"], unstable_url=resolve_unstable_url("nixos-unstable"))
-    assert detect_channels(content) == ("nixos-26.05", "nixos-unstable")
+    assert detect_channels(content) == ("nixos-26.11", "nixos-unstable")
     diags, extra, channel = detect_active_roles(
         content, build_builtin_role_registry("t"), {}
     )
-    assert channel == "nixos-26.05"
+    assert channel == "nixos-26.11"
     assert {d.role_key for d in diags} == {"snowpack"}
     assert extra == []
 
