@@ -26,7 +26,7 @@ def display_role_info(
     role = roles_db[resolved_name]
     rev_aliases = [a for a, t in aliases.items() if t == resolved_name]
 
-    if ui.is_json:
+    if ui.is_toon or ui.is_json:
         data = {
             "status": "ok",
             "role": resolved_name,
@@ -39,7 +39,10 @@ def display_role_info(
             "targets": role.targets,
             "ignores": role.ignores,
         }
-        ui.json(data)
+        if ui.is_toon:
+            ui.toon(data)
+        else:
+            ui.json(data)
         return
 
     ui.header(f"Role Information: {resolved_name}", width=76)

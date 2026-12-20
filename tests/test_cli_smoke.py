@@ -1,3 +1,4 @@
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -39,13 +40,49 @@ def test_basecamp_help():
     assert "project" in res.stdout
 
 
+def test_basecamp_help_agent():
+    res = run_basecamp("--help", "--agent")
+    assert res.returncode == 0
+    assert "Usage:" in res.stdout
+    assert "init" in res.stdout
+    assert "⛺" not in res.stdout
+
+
 def test_basecamp_list():
     res = run_basecamp("list")
     assert res.returncode == 0
-    assert "Basecamp Roles Registry" in res.stdout
+    assert res.stdout.count("Basecamp Roles Registry") == 1
+    assert "╭" in res.stdout
     assert "python" in res.stdout
     assert "rust" in res.stdout
     assert "snowpack" in res.stdout
+
+
+def test_basecamp_list_json():
+    res = run_basecamp("list", "--json")
+    assert res.returncode == 0
+    payload = json.loads(res.stdout)
+    assert payload["status"] == "ok"
+    assert payload["count"] == len(payload["roles"])
+    role_names = {r["role"] for r in payload["roles"]}
+    assert {"python", "rust", "snowpack"} <= role_names
+
+
+def test_basecamp_list_toon():
+    res = run_basecamp("list", "--toon")
+    assert res.returncode == 0
+    assert "status: ok" in res.stdout
+    assert "roles[" in res.stdout
+    assert "python" in res.stdout
+
+
+def test_basecamp_list_agent():
+    res = run_basecamp("list", "--agent")
+    assert res.returncode == 0
+    assert res.stdout.count("[Basecamp Roles Registry]") == 1
+    assert "╭" not in res.stdout
+    assert "python" in res.stdout
+    assert "rust" in res.stdout
 
 
 def test_basecamp_info_python():

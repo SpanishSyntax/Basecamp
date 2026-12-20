@@ -3,6 +3,7 @@
 import sys
 from dataclasses import dataclass, field
 
+from basecamp import __version__
 from basecamp.ui import handle_color_args, ui
 
 __all__ = [
@@ -14,84 +15,81 @@ __all__ = [
 
 
 def print_help() -> None:
-    """Prints the CLI usage instructions."""
-    if ui.is_agent:
-        print("""Basecamp - Polyglot Nix Flake DevShell & Scaffolding Engine
-Usage: basecamp [command] [roles...] [options]
-
-Commands:
-  init [roles...]    Create reproducible workspace (flake.nix, .envrc, toolchain hooks)
-  shell [roles...]   Generate flake.nix and .envrc only
-  new <role>         Add starter file for supported roles (c, cpp, ops)
-  project [roles...] Add project foundation configs (CMakeLists.txt, compose.yaml)
-  list [--json]      List available roles and stacks
-  active [--json]    Diagnose and display active roles on current flake
-  info <role>        Display detailed information for a role
-  mcp                Launch native MCP stdio server
-
-Options:
-  -A, --agent          Compact machine/agent friendly output mode
-  --json               Structured JSON output mode
-  --toon               Token-Oriented Object Notation (TOON) output mode
-  -f, --force          Overwrite existing files without confirmation prompts
-  -n, --dry-run        Preview generated files in stdout without writing
-  -c, --channel NAME   Stable nixpkgs input (default: nixos-26.11)
-  -u, --unstable-channel NAME
-                       Unstable nixpkgs input (default: nixpkgs-unstable)
-  --no-direnv          Skip generating .envrc and skip 'direnv allow'
-  --no-git             Do not automatically stage generated files with 'git add'
-  --color MODE         Color output mode: auto, always, never
-  --no-color           Disable colored output
-  -h, --help           Show this help message and exit
-  -V, -v, --version    Show version and exit
-""")
-        return
-
-    print(f"""{ui.badge()} {ui.bold("Polyglot Nix Flake DevShell & Scaffolding Engine")}
-
-{ui.blue("Usage:")}
-  basecamp [options]
-  basecamp <command> [roles...] [options]
-
-{ui.blue("Commands:")}
-  init         Create workspace (flake.nix, .envrc, toolchain hooks).
-  shell        Generate flake.nix and .envrc only.
-  new          Add starter file for supported roles (c, cpp, ops).
-  project      Add project configs (CMakeLists.txt, compose.yaml).
-  list         List available roles and stacks.
-  active       Diagnose and display active roles on current flake.
-  info <role>  Display detailed information for a role.
-  mcp          Start native Model Context Protocol (MCP) stdio server.
-  interactive  Launch interactive stack and command selector.
-
-{ui.blue("Options:")}
-  -A, --agent          Compact agent-friendly output mode.
-  --json               Structured JSON output mode.
-  -a, --active         Show only active roles on current flake.
-  -f, --force          Overwrite existing files without confirmation prompts.
-  -n, --dry-run        Preview generated files in stdout without writing.
-  -c, --channel NAME   Stable nixpkgs input (default: nixos-26.11, e.g. 24.11).
-  -u, --unstable-channel NAME
-                       Unstable nixpkgs input (default: nixpkgs-unstable).
-  --no-direnv          Skip generating .envrc and skip 'direnv allow'.
-  --no-git             Do not automatically stage generated files with 'git add'.
-  --color MODE         Color output mode: auto, always, never (default: auto).
-  --no-color           Disable colored output.
-  -h, --help           Show this help message and exit.
-  -V, -v, --version    Show version and exit.
-
-{ui.blue("Examples:")}
-  basecamp                                 # Interactive stack selector
-  basecamp init py                         # Setup Python DevShell (auto-runs uv init in shell)
-  basecamp init rust next ops              # Polyglot workspace (Rust + Next.js + Docker)
-  basecamp init snowpack                   # Setup Snowpack DevShell (Typst, Tinymist LSP, Tectonic)
-  basecamp shell rust next                 # Setup DevShell without scaffolding files
-  basecamp project c                       # Scaffold CMakeLists.txt to project root
-  basecamp new c                           # Drop main.c in current directory
-  basecamp list                            # View all registered language roles & aliases
-  basecamp active                          # Diagnose active roles on current workspace flake
-  basecamp list --active                   # Show active roles on current flake
-""")
+    """Prints the CLI usage instructions using Prism's declarative HelpBuilder."""
+    ui.print_help(
+        tagline="Polyglot Nix Flake DevShell & Scaffolding Engine",
+        version=__version__,
+        usage=[
+            "basecamp [options]",
+            "basecamp <command> [roles...] [options]",
+        ],
+        commands=[
+            (
+                "init [roles...]",
+                "Create reproducible workspace (flake.nix, .envrc, toolchain hooks)",
+            ),
+            ("shell [roles...]", "Generate flake.nix and .envrc only"),
+            ("new <role>", "Add starter file for supported roles (c, cpp, ops)"),
+            (
+                "project [roles...]",
+                "Add project foundation configs (CMakeLists.txt, compose.yaml)",
+            ),
+            ("list [--json]", "List available roles and stacks"),
+            ("active [--json]", "Diagnose and display active roles on current flake"),
+            ("info <role>", "Display detailed information for a role"),
+            ("mcp", "Start native Model Context Protocol (MCP) stdio server"),
+            ("interactive", "Launch interactive stack and command selector"),
+        ],
+        options=[
+            ("-A, --agent", "Compact machine/agent-friendly output mode"),
+            ("--json", "Structured JSON output mode"),
+            ("--toon", "Token-Oriented Object Notation (TOON) output mode"),
+            ("-a, --active", "Show only active roles on current flake"),
+            ("-f, --force", "Overwrite existing files without confirmation prompts"),
+            ("-n, --dry-run", "Preview generated files in stdout without writing"),
+            (
+                "-c, --channel NAME",
+                "Stable nixpkgs input (default: nixos-26.11, e.g. 24.11)",
+            ),
+            (
+                "-u, --unstable-channel NAME",
+                "Unstable nixpkgs input (default: nixpkgs-unstable)",
+            ),
+            ("--no-direnv", "Skip generating .envrc and skip 'direnv allow'"),
+            (
+                "--no-git",
+                "Do not automatically stage generated files with 'git add'",
+            ),
+            (
+                "--color MODE",
+                "Color output mode: auto, always, never (default: auto)",
+            ),
+            ("--no-color", "Disable colored output"),
+            ("-h, --help", "Show this help message and exit"),
+            ("-V, -v, --version", "Show version and exit"),
+        ],
+        examples=[
+            ("basecamp", "Interactive stack selector"),
+            (
+                "basecamp init py",
+                "Setup Python DevShell (auto-runs uv init in shell)",
+            ),
+            (
+                "basecamp init rust next ops",
+                "Polyglot workspace (Rust + Next.js + Docker)",
+            ),
+            (
+                "basecamp init snowpack",
+                "Setup Snowpack DevShell (Typst, Tinymist LSP, Tectonic)",
+            ),
+            ("basecamp shell rust next", "Setup DevShell without scaffolding files"),
+            ("basecamp project c", "Scaffold CMakeLists.txt to project root"),
+            ("basecamp new c", "Drop main.c in current directory"),
+            ("basecamp list", "View all registered language roles & aliases"),
+            ("basecamp active", "Diagnose active roles on current workspace flake"),
+            ("basecamp list --active", "Show active roles on current flake"),
+        ],
+    )
 
 
 @dataclass

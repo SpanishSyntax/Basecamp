@@ -323,14 +323,16 @@ def display_active_roles(
     """Renders formatted terminal diagnosis panel of active flake roles."""
     flake_path = project_root / "flake.nix"
     if not flake_path.exists():
+        err_payload = {
+            "status": "error",
+            "error": f"No flake.nix found in {project_root} or its parent directories.",
+            "project_root": str(project_root),
+        }
+        if ui.is_toon:
+            ui.toon(err_payload)
+            return
         if ui.is_json:
-            ui.json(
-                {
-                    "status": "error",
-                    "error": f"No flake.nix found in {project_root} or its parent directories.",
-                    "project_root": str(project_root),
-                }
-            )
+            ui.json(err_payload)
             return
         ui.error(f"No flake.nix found in {project_root} or its parent directories.")
         if not ui.is_agent:
@@ -342,7 +344,7 @@ def display_active_roles(
 
     diag = diagnose_flake(project_root, roles_db, aliases)
 
-    if ui.is_json:
+    if ui.is_toon or ui.is_json:
         data = {
             "status": "ok",
             "project_root": str(diag.project_root),
@@ -361,7 +363,10 @@ def display_active_roles(
             "extra_packages": diag.extra_packages,
             "discovered_artifacts": diag.discovered_artifacts,
         }
-        ui.json(data)
+        if ui.is_toon:
+            ui.toon(data)
+        else:
+            ui.json(data)
         return
 
     term_cols = shutil.get_terminal_size(fallback=(88, 24)).columns
