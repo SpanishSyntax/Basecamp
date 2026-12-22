@@ -19,11 +19,9 @@
     systems = flake-utils.lib.defaultSystems;
   in
     flake-utils.lib.eachSystem systems (system: let
-      pkgs = import nixpkgs {
-        inherit system;
-        overlays = [prism.overlays.default];
-      };
+      pkgs = nixpkgs.legacyPackages.${system};
       lib = pkgs.lib;
+      prismPkg = prism.packages.${system}.default;
 
       runtimeLibs = with pkgs; [
         stdenv.cc.cc.lib
@@ -45,7 +43,7 @@
       basecampPackage = pkgs.python3Packages.buildPythonApplication {
         pname = "basecamp";
         version = "0.3.0";
-        src = ./.;
+        src = lib.cleanSource ./.;
         pyproject = true;
 
         build-system = [
@@ -53,7 +51,7 @@
         ];
 
         propagatedBuildInputs = [
-          pkgs.python3Packages.prism
+          prismPkg
         ];
 
         nativeBuildInputs = [
@@ -113,7 +111,7 @@
           (python3.withPackages (ps: [
             ps.setuptools
             ps.pytest
-            ps.prism
+            prismPkg
           ]))
           direnv
         ];
